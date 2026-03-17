@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:controller="com.clientcore.crm.controller.ClientFormController"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      spacing="15.0" style="-fx-padding: 20;">
+    <children>
+        <Label style="-fx-font-size: 20px; -fx-font-weight: bold;"
+               text="Новый клиент" />
+
+        <GridPane hgap="10.0" vgap="10.0">
+            <children>
+                <Label text="Имя:*" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                <TextField fx:id="nameField" promptText="Иван Иванов" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                <Label text="Компания:*" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                <TextField fx:id="companyField" promptText="ООО Ромашка" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                <Label text="Телефон:*" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                <TextField fx:id="phoneField" promptText="+79998887766" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                <Label text="Статус:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                <ComboBox fx:id="statusCombo" promptText="Выберите статус" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                <Label text="Сумма сделки (₽):*" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                <TextField fx:id="amountField" promptText="50000" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+            </children>
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="100.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <padding>
+                <Insets top="10.0" right="20.0" bottom="20.0" left="20.0" />
+            </padding>
+        </GridPane>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button fx:id="cancelButton" onAction="#cancel" text="Отмена" />
+                <Button fx:id="saveButton" onAction="#saveClient" text="Сохранить" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

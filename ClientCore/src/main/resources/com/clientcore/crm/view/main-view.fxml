@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:controller="com.clientcore.crm.controller.MainController"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="mainVBox" spacing="10">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <children>
+                <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="ClientCore CRM" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="aboutButton" onAction="#handleAbout" text="О программе" />
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </HBox>
+
+        <Label fx:id="statsLabel" style="-fx-font-size: 16px; -fx-padding: 10;"
+               text="Статистика загружается..." />
+
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+                <Tab text="Клиенты">
+                    <content>
+                        <VBox spacing="15.0">
+                            <HBox spacing="10.0">
+                                <Label text="Поиск:" />
+                                <TextField fx:id="searchField" promptText="Имя или компания..." prefWidth="250.0" />
+                                <Button fx:id="addButton" onAction="#addClient" text="Добавить" />
+                                <Region HBox.hgrow="ALWAYS" />
+                            </HBox>
+
+                            <TableView fx:id="tableView" prefHeight="400.0">
+                                <columns>
+                                    <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+                                    <TableColumn fx:id="colName" prefWidth="150.0" text="Имя" />
+                                    <TableColumn fx:id="colCompany" prefWidth="150.0" text="Компания" />
+                                    <TableColumn fx:id="colStatus" prefWidth="100.0" text="Статус" />
+                                    <TableColumn fx:id="colPhone" prefWidth="130.0" text="Телефон" />
+                                    <TableColumn fx:id="colAmount" prefWidth="120.0" text="Сумма" />
+                                </columns>
+                            </TableView>
+
+                            <HBox alignment="CENTER" spacing="10.0">
+                                <Button fx:id="editButton" onAction="#editClient" text="Изменить" />
+                                <Button fx:id="deleteButton" onAction="#deleteClient" text="Удалить" />
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab text="Сделки">
+                    <content>
+                        <VBox spacing="15.0">
+                            <HBox spacing="10.0">
+                                <Label text="Фильтр" />
+                                <TextField fx:id="dealSearchField" promptText="Клиент или компания..." prefWidth="250.0" />
+                                <CheckBox fx:id="activeDealsOnly" text="Только активные" selected="true" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label fx:id="dealsStatsLabel" text="Сделок: 0" style="-fx-font-weight: bold;" />
+                            </HBox>
+
+                            <TableView fx:id="dealsTableView" prefHeight="400.0">
+                                <columns>
+                                    <TableColumn fx:id="dealColId" prefWidth="60.0" text="ID" />
+                                    <TableColumn fx:id="dealColClient" prefWidth="180.0" text="Клиент" />
+                                    <TableColumn fx:id="dealColCompany" prefWidth="150.0" text="Компания" />
+                                    <TableColumn fx:id="dealColAmount" prefWidth="120.0" text="Сумма" />
+                                    <TableColumn fx:id="dealColStatus" prefWidth="100.0" text="Статус" />
+                                    <TableColumn fx:id="dealColPhone" prefWidth="130.0" text="Телефон" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab id="statsTab" text="Отчёты">
+                    <content>
+                        <VBox spacing="20.0">
+                            <Label fx:id="detailedStatsLabel" text="Подробная статистика..."
+                                   style="-fx-font-size: 14px; -fx-padding: 10;"/>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</VBox>
